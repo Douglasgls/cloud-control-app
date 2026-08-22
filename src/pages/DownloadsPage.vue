@@ -3,9 +3,6 @@
     
     <!-- Title & Description -->
     <div class="text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-mono">
-        Versão mais recente: {{ releaseInfo.tag_name }}
-      </div>
       <h1 class="text-4xl font-extrabold text-white tracking-tight">Downloads do Agent</h1>
       <p class="text-slate-400 text-base max-w-2xl mx-auto">
         Instale o Agent junto ao seu servidor Proxmox VE para conectar seu ambiente ao Proxmox Cloud.
@@ -34,7 +31,7 @@
 
         <a :href="releaseInfo.linux_url" target="_blank" rel="noopener">
           <Button variant="primary" full-width size="md">
-            Download Linux
+            Download Linux (.zip)
           </Button>
         </a>
       </Card>
@@ -58,7 +55,7 @@
 
         <a :href="releaseInfo.windows_url" target="_blank" rel="noopener">
           <Button variant="secondary" full-width size="md">
-            Download Windows
+            Download Windows (.zip)
           </Button>
         </a>
       </Card>
@@ -76,15 +73,28 @@
             <span class="text-xs font-mono text-slate-400">GitHub Open Source</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed font-sans">
-            Acesse o repositório oficial no GitHub para compilar manualmente ou acompanhar atualizações.
+            Acesse os repositórios dos agentes no GitHub para compilar manualmente ou acompanhar atualizações.
           </p>
         </div>
 
-        <a :href="releaseInfo.source_url" target="_blank" rel="noopener">
-          <Button variant="outline" full-width size="md">
-            Ver no GitHub
-          </Button>
-        </a>
+        <div class="space-y-2">
+          <a :href="releaseInfo.api_repo_url" target="_blank" rel="noopener" class="block">
+            <Button variant="outline" full-width size="sm" class="justify-between text-xs">
+              <span>proxmox-manager-api</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </Button>
+          </a>
+          <a :href="releaseInfo.app_repo_url" target="_blank" rel="noopener" class="block">
+            <Button variant="outline" full-width size="sm" class="justify-between text-xs">
+              <span>proxmox-manager-app</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </Button>
+          </a>
+        </div>
       </Card>
 
     </div>
@@ -97,16 +107,17 @@ import { ref, onMounted } from 'vue';
 import Card from '@/components/ui/Card.vue';
 import Button from '@/components/ui/Button.vue';
 import { githubApi, type ReleaseDownloadInfo } from '@/services/api/githubApi';
+import { BRANDING } from '@/config/branding';
 
 const releaseInfo = ref<ReleaseDownloadInfo>({
-  tag_name: 'v1.0.0',
-  published_at: '',
-  linux_url: '#',
-  windows_url: '#',
-  source_url: '#',
+  linux_url: BRANDING.links.downloads.linuxAgent,
+  windows_url: BRANDING.links.downloads.windowsAgent,
+  api_repo_url: BRANDING.links.downloads.apiRepo,
+  app_repo_url: BRANDING.links.downloads.appRepo,
 });
 
 onMounted(async () => {
-  releaseInfo.value = await githubApi.getLatestRelease();
+  const info = await githubApi.getLatestRelease();
+  releaseInfo.value = info;
 });
 </script>

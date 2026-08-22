@@ -11,9 +11,9 @@
           </router-link>
 
           <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300 border-l border-dark-border pl-6">
-            <router-link :to="{ path: '/', hash: '#como-funciona' }" class="hover:text-white transition-colors">Como funciona</router-link>
-            <router-link :to="{ path: '/', hash: '#demonstracao' }" class="hover:text-white transition-colors">Demonstração</router-link>
-            <router-link :to="{ path: '/', hash: '#conceitos' }" class="hover:text-white transition-colors">Conceitos</router-link>
+            <router-link to="/como-funciona" class="hover:text-white transition-colors">Como funciona</router-link>
+            <router-link to="/demonstracao" class="hover:text-white transition-colors">Demonstração</router-link>
+            <router-link to="/conceitos" class="hover:text-white transition-colors">Conceitos</router-link>
             <router-link to="/downloads" class="hover:text-white transition-colors">Downloads</router-link>
             <router-link
               to="/environments"

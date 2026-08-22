@@ -32,11 +32,11 @@
               </Button>
             </router-link>
 
-            <a href="#como-funciona">
+            <router-link to="/como-funciona">
               <Button variant="secondary" size="lg">
                 Ver como funciona
               </Button>
-            </a>
+            </router-link>
           </div>
 
           <!-- Badges de Destaque -->

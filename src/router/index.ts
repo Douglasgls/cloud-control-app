@@ -15,6 +15,24 @@ const routes = [
         meta: { title: 'Início' }
       },
       {
+        path: 'como-funciona',
+        name: 'como-funciona',
+        component: () => import('@/pages/HomePage.vue'),
+        meta: { title: 'Como Funciona', scrollTo: 'como-funciona' }
+      },
+      {
+        path: 'demonstracao',
+        name: 'demonstracao',
+        component: () => import('@/pages/HomePage.vue'),
+        meta: { title: 'Demonstração', scrollTo: 'demonstracao' }
+      },
+      {
+        path: 'conceitos',
+        name: 'conceitos',
+        component: () => import('@/pages/HomePage.vue'),
+        meta: { title: 'Conceitos', scrollTo: 'conceitos' }
+      },
+      {
         path: 'downloads',
         name: 'downloads',
         component: () => import('@/pages/DownloadsPage.vue'),
@@ -63,12 +81,14 @@ const router = createRouter({
   history: createWebHistory(),
   routes,
   scrollBehavior(to) {
+    if (to.meta.scrollTo) {
+      return { el: `#${to.meta.scrollTo}`, behavior: 'smooth' };
+    }
     if (to.hash) {
       return { el: to.hash, behavior: 'smooth' };
     }
     return { top: 0 };
   }
-
 });
 
 router.beforeEach((to, _from, next) => {

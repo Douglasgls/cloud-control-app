@@ -1,11 +1,12 @@
 import { BRANDING } from '@/config/branding';
 
 export interface ReleaseDownloadInfo {
-  tag_name: string;
-  published_at: string;
+  tag_name?: string;
+  published_at?: string;
   linux_url: string;
   windows_url: string;
-  source_url: string;
+  api_repo_url: string;
+  app_repo_url: string;
 }
 
 export const githubApi = {
@@ -20,11 +21,12 @@ export const githubApi = {
         if (res.ok) {
           const data = await res.json();
           return {
-            tag_name: data.tag_name || 'v1.0.0',
+            tag_name: data.tag_name,
             published_at: data.published_at || new Date().toISOString(),
             linux_url: BRANDING.links.downloads.linuxAgent,
             windows_url: BRANDING.links.downloads.windowsAgent,
-            source_url: BRANDING.links.downloads.sourceCode,
+            api_repo_url: BRANDING.links.downloads.apiRepo,
+            app_repo_url: BRANDING.links.downloads.appRepo,
           };
         }
       }
@@ -34,11 +36,10 @@ export const githubApi = {
 
     // Fallback padrão configurado centralmente em branding.ts
     return {
-      tag_name: 'v1.0.0-latest',
-      published_at: new Date().toISOString(),
       linux_url: BRANDING.links.downloads.linuxAgent,
       windows_url: BRANDING.links.downloads.windowsAgent,
-      source_url: BRANDING.links.downloads.sourceCode,
+      api_repo_url: BRANDING.links.downloads.apiRepo,
+      app_repo_url: BRANDING.links.downloads.appRepo,
     };
   }
 };

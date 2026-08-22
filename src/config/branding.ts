@@ -5,14 +5,15 @@ export const BRANDING = {
   description: 'O portal oficial de onboarding e controle de ambientes Proxmox Cloud. Conexão privada entre sua infraestrutura e seus dispositivos.',
   primaryColor: '#0066B2',
   links: {
-    github: 'https://github.com',
-    githubRepo: 'https://github.com/proxmox-cloud/agent',
-    docs: '#como-funciona',
+    github: 'https://github.com/Douglasgls',
+    githubRepo: 'https://github.com/Douglasgls/cloud-cliente',
+    docs: '/como-funciona',
     // Links diretos configuráveis para download direto de instaladores
     downloads: {
-      linuxAgent: 'https://github.com/proxmox-cloud/agent/releases/latest',
-      windowsAgent: 'https://github.com/proxmox-cloud/agent/releases/latest',
-      sourceCode: 'https://github.com/proxmox-cloud/agent'
+      linuxAgent: 'https://github.com/Douglasgls/cloud-cliente/releases/download/v1.0.4/cloud-client-linux.zip',
+      windowsAgent: 'https://github.com/Douglasgls/cloud-cliente/releases/download/v1.0.4/cloud-client-windows.zip',
+      apiRepo: 'https://github.com/Douglasgls/proxmox-manager-api.git',
+      appRepo: 'https://github.com/Douglasgls/proxmox-manager-app.git'
     }
   }
 } as const;
