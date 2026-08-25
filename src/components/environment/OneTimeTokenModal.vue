@@ -61,9 +61,40 @@
         </div>
       </div>
 
+      <!-- Quick Run & Download Guide -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono font-bold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+            Comando de Instalação Rápida (Linux / Proxmox VE)
+          </span>
+          <a :href="linuxDownloadUrl" target="_blank" rel="noopener" class="text-[11px] text-brand-400 hover:underline flex items-center gap-1 font-sans">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Baixar Agent (.zip)
+          </a>
+        </div>
+        <div class="relative group">
+          <pre class="bg-slate-900 border border-slate-800/80 rounded-lg p-3 text-[11px] font-mono text-slate-300 overflow-x-auto selection:bg-brand-500 selection:text-white"><code>wget -O client-linux.zip {{ linuxDownloadUrl }} && unzip -o client-linux.zip -d /opt/cloud-client && cd /opt/cloud-client && ./cloud-client --token="{{ token }}"</code></pre>
+          <button
+            type="button"
+            @click="copyCommand"
+            class="absolute top-2 right-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-2 py-1 rounded text-[10px] font-mono flex items-center gap-1 transition-colors border border-slate-700"
+          >
+            <template v-if="commandCopied">
+              <span class="text-emerald-400">Copiado!</span>
+            </template>
+            <template v-else>
+              <span>Copiar</span>
+            </template>
+          </button>
+        </div>
+      </div>
+
       <!-- Feedback pós cópia -->
-      <div v-if="copied" class="text-center text-xs text-emerald-400 font-mono animate-fadeIn">
-        ✓ Token copiado para a área de transferência. Guarde-o com segurança.
+      <div v-if="copied || commandCopied" class="text-center text-xs text-emerald-400 font-mono animate-fadeIn">
+        ✓ Informação copiada para a área de transferência.
       </div>
 
       <!-- Ação de Conclusão -->
@@ -80,6 +111,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import Button from '@/components/ui/Button.vue';
+import { BRANDING } from '@/config/branding';
 
 const props = defineProps<{
   token: string | null;
@@ -89,19 +121,39 @@ const props = defineProps<{
 const emit = defineEmits(['close']);
 
 const copied = ref(false);
+const commandCopied = ref(false);
+const linuxDownloadUrl = BRANDING.links.downloads.linuxAgent;
 
 async function copyToken() {
   if (!props.token) return;
   try {
     await navigator.clipboard.writeText(props.token);
     copied.value = true;
+    setTimeout(() => {
+      copied.value = false;
+    }, 2500);
   } catch (err) {
     console.error('Falha ao copiar token:', err);
   }
 }
 
+async function copyCommand() {
+  if (!props.token) return;
+  const cmd = `wget -O client-linux.zip ${linuxDownloadUrl} && unzip -o client-linux.zip -d /opt/cloud-client && cd /opt/cloud-client && ./cloud-client --token="${props.token}"`;
+  try {
+    await navigator.clipboard.writeText(cmd);
+    commandCopied.value = true;
+    setTimeout(() => {
+      commandCopied.value = false;
+    }, 2500);
+  } catch (err) {
+    console.error('Falha ao copiar comando:', err);
+  }
+}
+
 function handleComplete() {
   copied.value = false;
+  commandCopied.value = false;
   emit('close');
 }
 </script>
