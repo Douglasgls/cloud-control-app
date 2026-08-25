@@ -20,8 +20,11 @@ export interface ReleaseDownloadInfo {
   windows_url: string;
   windows_asset?: ReleaseAssetInfo;
   api_repo_url: string;
+  api_source_zip_url: string;
   app_repo_url: string;
+  app_source_zip_url: string;
   client_repo_url: string;
+  client_source_zip_url: string;
   all_assets: ReleaseAssetInfo[];
 }
 
@@ -101,7 +104,7 @@ export const githubApi = {
               }
             : undefined;
 
-          const tag = data.tag_name || 'latest';
+          const tag = data.tag_name || 'v1.0.5';
           const linux_url = linux_asset?.url || `https://github.com/${repo}/releases/download/${tag}/client-linux.zip`;
           const windows_url = windows_asset?.url || `https://github.com/${repo}/releases/download/${tag}/client-windows.zip`;
 
@@ -117,8 +120,11 @@ export const githubApi = {
             windows_url,
             windows_asset,
             api_repo_url: BRANDING.links.downloads.apiRepo,
+            api_source_zip_url: BRANDING.links.downloads.apiSourceZip,
             app_repo_url: BRANDING.links.downloads.appRepo,
+            app_source_zip_url: BRANDING.links.downloads.appSourceZip,
             client_repo_url: fallbackRepoUrl,
+            client_source_zip_url: BRANDING.links.downloads.clientSourceZip,
             all_assets,
           };
         }
@@ -135,8 +141,11 @@ export const githubApi = {
       linux_url: fallbackLinuxUrl,
       windows_url: fallbackWindowsUrl,
       api_repo_url: BRANDING.links.downloads.apiRepo,
+      api_source_zip_url: BRANDING.links.downloads.apiSourceZip,
       app_repo_url: BRANDING.links.downloads.appRepo,
+      app_source_zip_url: BRANDING.links.downloads.appSourceZip,
       client_repo_url: fallbackRepoUrl,
+      client_source_zip_url: BRANDING.links.downloads.clientSourceZip,
       all_assets: [],
     };
   }

@@ -8,12 +8,16 @@ export const BRANDING = {
     github: 'https://github.com/Douglasgls',
     githubRepo: 'https://github.com/Douglasgls/cloud-cliente',
     docs: '/como-funciona',
-    // Links diretos configuráveis para download direto de instaladores (sempre apontando para o latest)
+    // Links diretos configuráveis para download direto de instaladores e repositórios
     downloads: {
       linuxAgent: 'https://github.com/Douglasgls/cloud-cliente/releases/latest/download/client-linux.zip',
       windowsAgent: 'https://github.com/Douglasgls/cloud-cliente/releases/latest/download/client-windows.zip',
-      apiRepo: 'https://github.com/Douglasgls/proxmox-manager-api.git',
-      appRepo: 'https://github.com/Douglasgls/proxmox-manager-app.git'
+      clientRepo: 'https://github.com/Douglasgls/cloud-cliente',
+      clientSourceZip: 'https://github.com/Douglasgls/cloud-cliente/archive/refs/heads/main.zip',
+      apiRepo: 'https://github.com/Douglasgls/proxmox-manager-api',
+      apiSourceZip: 'https://github.com/Douglasgls/proxmox-manager-api/archive/refs/heads/main.zip',
+      appRepo: 'https://github.com/Douglasgls/proxmox-manager-app',
+      appSourceZip: 'https://github.com/Douglasgls/proxmox-manager-app/archive/refs/heads/main.zip'
     }
   }
 } as const;
