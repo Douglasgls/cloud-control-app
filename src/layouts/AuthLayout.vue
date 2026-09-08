@@ -2,7 +2,7 @@
   <div class="min-h-screen flex flex-col bg-dark-bg text-slate-100 font-sans selection:bg-brand-500 selection:text-white">
     <!-- Header Autenticado -->
     <header class="sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-md border-b border-dark-border/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
         
         <div class="flex items-center gap-6">
           <router-link to="/" class="flex items-center gap-3 hover:opacity-90 transition-opacity">
@@ -41,7 +41,7 @@
     </header>
 
     <!-- Conteúdo Principal Protegido -->
-    <main class="flex-grow py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <main class="flex-grow py-10 lg:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
       <router-view />
     </main>
 

@@ -21,9 +21,7 @@
       <!-- Nível 1: Agent Local (Execução 100% Local) -->
       <div class="flex items-center justify-between bg-slate-900 border-2 border-emerald-500/60 p-3.5 rounded-xl shadow-lg shadow-emerald-500/10">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm">
-            ⚡
-          </div>
+         
           <div>
             <span class="text-xs font-bold text-white block">Agent Local Proxmox (proxmox-manager-api)</span>
             <span class="text-[10px] text-emerald-400 font-mono">POST /containers (Criação 100% Local via CLI/pct exec)</span>
@@ -66,7 +64,7 @@
         <div class="flex items-center gap-3">
           <img :src="securityShieldImg" alt="Cloud" class="w-7 h-7 object-contain" />
           <div>
-            <span class="text-xs font-bold text-white block">Proxmox Cloud</span>
+            <span class="text-xs font-bold text-white block">LXC Connect</span>
             <span class="text-[10px] text-slate-400 font-mono">Inventário Sincronizado</span>
           </div>
         </div>

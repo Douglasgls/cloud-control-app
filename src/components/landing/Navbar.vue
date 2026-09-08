@@ -1,6 +1,6 @@
 <template>
-  <header class="sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-md border-b border-dark-border/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <header class="sticky top-0 z-50 bg-slate-950/40 backdrop-blur-xl border-b border-dark-border/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
       <!-- Logo & Brand Name -->
       <router-link to="/" class="flex items-center gap-3 hover:opacity-90 transition-opacity">
         <BrandLogo size="md" />

@@ -22,7 +22,7 @@
         <div class="w-16 h-16 rounded-2xl bg-dark-card border border-brand-500/40 flex items-center justify-center p-2 shadow-lg">
           <img :src="securityShieldImg" alt="Cloud" class="w-10 h-10 object-contain" />
         </div>
-        <span class="text-xs font-bold text-white">Proxmox Cloud</span>
+        <span class="text-xs font-bold text-white">LXC Connect</span>
         <span class="text-[10px] text-slate-400 font-mono">Control Plane</span>
       </div>
 

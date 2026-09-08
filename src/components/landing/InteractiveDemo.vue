@@ -1,5 +1,5 @@
 <template>
-  <section id="demonstracao" class="py-20 bg-dark-bg border-b border-dark-border/40 relative">
+  <section id="demonstracao" class="py-20 bg-slate-950/50 border-b border-dark-border/40 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Cabeçalho da Seção -->
@@ -12,7 +12,7 @@
         </p>
 
         <!-- Toggle Switch ON/OFF -->
-        <div class="pt-4 inline-flex items-center gap-4 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+        <div class="pt-4 inline-flex items-center gap-3 bg-slate-900/80 p-1 rounded-2xl border border-slate-800/60 backdrop-blur-sm">
           <button
             :class="[
               'px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2',
@@ -21,7 +21,7 @@
             @click="isConnected = false"
           >
             <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-            Sem Proxmox Cloud
+            Sem LXC Connect
           </button>
 
           <button
@@ -32,22 +32,18 @@
             @click="isConnected = true"
           >
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Com Proxmox Cloud
+            Com LXC Connect
           </button>
         </div>
       </div>
 
       <!-- Área de Demonstração Interativa -->
-      <div class="max-w-5xl mx-auto">
+      <div class="max-w-4xl mx-auto">
         <div class="rounded-2xl bg-slate-950 border border-slate-800 p-6 sm:p-8 min-h-[440px] flex flex-col justify-between transition-colors duration-300 relative overflow-hidden">
           
-          <!-- ESTADO OFF (Sem Proxmox Cloud) -->
+          <!-- ESTADO OFF (Sem LXC Connect) -->
           <div v-if="!isConnected" class="space-y-8 animate-fadeIn">
             <div class="flex items-center justify-between text-xs font-mono border-b border-red-500/20 pb-3">
-              <span class="text-red-400 font-semibold flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                ESTADO: ISOLADO / ACESSO BLOQUEADO
-              </span>
               <span class="text-slate-500 font-mono">Conexão recusada</span>
             </div>
 
@@ -85,14 +81,9 @@
 
             </div>
 
-            <!-- Resumo Didático OFF -->
-            <div class="bg-red-500/5 border border-red-500/20 rounded-xl p-4 text-xs text-red-300 font-sans">
-              <strong class="block text-red-200 font-semibold mb-1">Dilema comum:</strong>
-              Para acessar seus dados em casa sem o Proxmox Cloud, você precisaria abrir portas no seu roteador (Port Forwarding), o que expõe sua rede doméstica para varreduras de hackers na internet pública.
-            </div>
           </div>
 
-          <!-- ESTADO ON (Com Proxmox Cloud - Diagrama Lúdico com Dupla Via: Sinalização + Conexão Direta P2P) -->
+          <!-- ESTADO ON (Com LXC Connect - Diagrama Lúdico com Dupla Via: Sinalização + Conexão Direta P2P) -->
           <div v-else class="space-y-6 animate-fadeIn font-sans">
             
             <!-- Header do Estado ON -->
@@ -138,7 +129,7 @@
               <!-- ETAPA 2: NUVEM / VALIDAÇÃO (Col 6-8) -->
               <div class="md:col-span-3 bg-dark-card border-2 border-brand-500/60 rounded-2xl p-4 space-y-2 text-center shadow-lg shadow-brand-500/10 relative flex flex-col items-center">
                 <div class="inline-block text-[10px] font-mono text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded font-bold uppercase tracking-wider">
-                  2. PROXMOX CLOUD
+                  2. LXC CONNECT
                 </div>
                 <img :src="securityShieldImg" alt="Segurança Nuvem" class="w-14 h-14 object-contain py-1" />
                 <h4 class="text-white font-bold text-sm">Validação de Token</h4>

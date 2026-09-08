@@ -2,10 +2,8 @@
   <div class="space-y-6">
     <div class="flex items-center justify-between">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        ⚡ Conexão direta
+        <span class="text-xs font-mono text-slate-400">06 / 06</span>
       </div>
-      <span class="text-xs font-mono text-slate-400">06 / 06</span>
     </div>
 
     <div>

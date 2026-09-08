@@ -1,13 +1,13 @@
 <template>
-  <div class="py-16 max-w-md mx-auto px-4">
+  <div class="py-20 max-w-sm mx-auto px-4">
     <Card class="space-y-6">
       
       <!-- Header -->
       <div class="text-center space-y-2">
         <BrandLogo size="lg" class="mx-auto" />
         <h1 class="text-2xl font-bold text-white">Acesse sua conta</h1>
-        <p class="text-xs text-slate-400 font-sans">
-          Entre com suas credenciais do Proxmox Cloud
+        <p class="text-sm text-slate-400 font-sans">
+          Entre com suas credenciais do LXC Connect
         </p>
       </div>
 

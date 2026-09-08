@@ -9,10 +9,10 @@
         <span class="font-mono text-[11px] text-slate-500">Portal Oficial de Onboarding</span>
       </div>
 
-      <div class="flex items-center gap-6 text-slate-400">
-        <router-link to="/downloads" class="hover:text-white transition-colors">Downloads</router-link>
-        <a :href="BRANDING.links.github" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
-        <router-link to="/login" class="hover:text-white transition-colors">Entrar</router-link>
+      <div class="flex items-center gap-6 text-slate-500">
+        <router-link to="/downloads" class="hover:text-slate-200 transition-colors">Downloads</router-link>
+        <a :href="BRANDING.links.github" target="_blank" rel="noopener" class="hover:text-slate-200 transition-colors">GitHub</a>
+        <router-link to="/login" class="hover:text-slate-200 transition-colors">Entrar</router-link>
       </div>
 
       <div class="text-slate-500 font-mono text-[11px]">

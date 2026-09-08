@@ -1,8 +1,8 @@
 <template>
   <div 
     :class="[
-      'rounded-xl bg-dark-card border border-dark-border p-6 transition-all duration-200 shadow-xl shadow-black/40',
-      hoverable ? 'hover:border-brand-500/40 hover:bg-dark-hover' : ''
+      'rounded-2xl bg-dark-card border border-dark-border p-6 transition-all duration-300 shadow-lg shadow-slate-950/50',
+      hoverable ? 'hover:border-brand-500/40 hover:bg-dark-hover hover:shadow-xl hover:shadow-slate-900/60' : ''
     ]"
   >
     <div v-if="$slots.header" class="mb-4 border-b border-dark-border/60 pb-3">

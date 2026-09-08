@@ -22,10 +22,10 @@ export default {
           accent: '#0077D9',
         },
         dark: {
-          bg: '#080C14',
-          card: '#0F172A',
-          hover: '#131D33',
-          border: '#1E293B',
+          bg: '#0B1120',
+          card: '#111827',
+          hover: '#1A2332',
+          border: '#1F2A3D',
           muted: '#334155',
         },
         tech: {
@@ -45,6 +45,9 @@ export default {
       animation: {
         'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'flow-line': 'flow-line 1.5s linear infinite',
+        'shimmer': 'shimmer 4s linear infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'data-flow': 'dataFlow 2s linear infinite',
       },
       keyframes: {
         'pulse-glow': {
@@ -54,6 +57,18 @@ export default {
         'flow-line': {
           '0%': { strokeDashoffset: '24' },
           '100%': { strokeDashoffset: '0' },
+        },
+        'shimmer': {
+          '0%': { backgroundPosition: '-200% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        'dataFlow': {
+          '0%': { left: '-100%' },
+          '100%': { left: '100%' },
         }
       }
     },

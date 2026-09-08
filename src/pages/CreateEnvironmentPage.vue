@@ -99,7 +99,7 @@ const form = ref({
 const loading = ref(false);
 const errorMessage = ref('');
 
-// Estado estritamente efêmero em memória
+// Estado estritamente efêmero em memória para o modal pós-criação
 const createdToken = ref<string | null>(null);
 const createdEnvironmentName = ref('');
 
@@ -130,7 +130,7 @@ async function handleCreateEnvironment() {
 }
 
 function handleModalClose() {
-  // Limpar a memória imediatamente
+  // Limpar a memória imediatamente ao fechar o modal
   createdToken.value = null;
   createdEnvironmentName.value = '';
   router.push('/environments');

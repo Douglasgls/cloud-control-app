@@ -95,7 +95,7 @@ router.beforeEach((to, _from, next) => {
   const authStore = useAuthStore();
 
   if (to.meta.title) {
-    document.title = `${to.meta.title} — Proxmox Cloud`;
+    document.title = `${to.meta.title} — LXC Connect`;
   }
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {

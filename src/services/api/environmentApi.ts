@@ -10,5 +10,9 @@ export const environmentApi = {
   async list(): Promise<EnvironmentSummary[]> {
     const response = await apiClient.get<EnvironmentSummary[]>('/environments');
     return response.data;
+  },
+
+  async delete(environmentId: string): Promise<void> {
+    await apiClient.delete(`/environments/${environmentId}`);
   }
 };

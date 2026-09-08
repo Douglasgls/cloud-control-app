@@ -1,8 +1,8 @@
 export const BRANDING = {
-  name: 'Proxmox Cloud',
-  shortName: 'Cloud Control',
-  tagline: 'Conecte sua infraestrutura local Proxmox Cloud através de uma malha segura',
-  description: 'O portal oficial de onboarding e controle de ambientes Proxmox Cloud. Conexão privada entre sua infraestrutura e seus dispositivos.',
+  name: 'LXC Connect',
+  shortName: 'LXC Connect',
+  tagline: 'Conecte sua infraestrutura local através do LXC Connect com uma malha segura',
+  description: 'O portal oficial de onboarding e controle de ambientes LXC Connect. Conexão privada entre sua infraestrutura e seus dispositivos.',
   primaryColor: '#0066B2',
   links: {
     github: 'https://github.com/Douglasgls',

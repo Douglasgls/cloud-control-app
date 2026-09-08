@@ -2,7 +2,7 @@
   <div
     class="w-full focus:outline-none"
     tabindex="0"
-    aria-label="Timeline Interativa da Arquitetura Proxmox Cloud. Use as setas Esquerda e Direita para navegar entre as etapas."
+    aria-label="Timeline Interativa da Arquitetura LXC Connect. Use as setas Esquerda e Direita para navegar entre as etapas."
     @keydown.left="handlePrev"
     @keydown.right="handleNext"
   >
@@ -21,7 +21,7 @@
     </div>
 
     <!-- Container Principal da Timeline -->
-    <div class="max-w-5xl mx-auto bg-slate-950/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto bg-slate-950/80 border border-slate-800/60 rounded-3xl p-6 sm:p-10 shadow-2xl shadow-slate-950/50 space-y-8 relative overflow-hidden">
       
       <!-- Indicador Textual de Progresso + Barra da Timeline -->
       <div class="space-y-4">
@@ -108,7 +108,7 @@ const steps: StepItem[] = [
   { id: 3, title: 'Criar containers', statusBadge: '✓ Container ativo' },
   { id: 4, title: 'Permitir acesso', statusBadge: '✓ Acesso autorizado' },
   { id: 5, title: 'Solicitar acesso', statusBadge: '✓ Identidade validada' },
-  { id: 6, title: 'Conexão P2P', statusBadge: '⚡ Conexão direta' }
+  { id: 6, title: 'Conexão P2P', statusBadge: 'Conexão direta' }
 ];
 
 const currentIndex = ref(0);

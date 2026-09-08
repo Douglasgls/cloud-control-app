@@ -1,5 +1,5 @@
 <template>
-  <div class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+  <div class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
     
     <!-- Title & Description -->
     <div class="text-center space-y-4">
@@ -29,7 +29,7 @@
           <div class="space-y-1">
             <h3 class="text-xl font-bold text-white">Linux</h3>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed font-sans">
+          <p class="text-[13px] text-slate-400 leading-relaxed font-sans">
             Binário compilado pronto para execução. Suporte nativo e configuração simplificada via serviço <b>systemd</b>.
           </p>
         </div>
@@ -50,7 +50,7 @@
           <div class="space-y-1">
             <h3 class="text-xl font-bold text-white">Windows</h3>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed font-sans">
+          <p class="text-[13px] text-slate-400 leading-relaxed font-sans">
             Executável do cliente para ambientes Windows. Execute como <b>Administrador</b> para gerenciar os serviços.
           </p>
         </div>
@@ -74,7 +74,7 @@
               GitHub Open Source
             </span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed font-sans">
+          <p class="text-[13px] text-slate-400 leading-relaxed font-sans">
             Acesse os repositórios dos agentes no GitHub para instalar manualmente ou acompanhar atualizações.
           </p>
         </div>

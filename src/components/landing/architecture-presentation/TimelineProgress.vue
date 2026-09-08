@@ -52,14 +52,19 @@
           >
             <div
               :class="[
-                'h-full transition-all duration-500 ease-out',
+                'h-full transition-all duration-500 ease-out relative',
                 index < currentIndex
                   ? 'bg-emerald-500 w-full'
                   : index === currentIndex - 1
-                  ? 'bg-brand-500 w-full animate-pulse'
+                  ? 'bg-brand-500/40 w-full'
                   : 'w-0'
               ]"
-            ></div>
+            >
+              <!-- Efeito de Fluxo de Dados (Pulso) -->
+              <div v-if="index <= currentIndex - 1"
+                   class="absolute top-0 bottom-0 w-[40%] bg-gradient-to-r from-transparent via-white to-transparent opacity-80 animate-data-flow">
+              </div>
+            </div>
           </div>
         </template>
       </div>

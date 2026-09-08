@@ -1,25 +1,25 @@
 <template>
-  <section class="relative py-16 lg:py-24 overflow-hidden border-b border-dark-border/40">
-    <!-- Efeito de malha de fundo de baixa opacidade -->
-    <div class="absolute inset-0 bg-[radial-gradient(#1E293B_1px,transparent_1px)] [background-size:24px_24px] opacity-25"></div>
+  <section class="relative py-20 lg:py-28 overflow-hidden border-b border-dark-border/40">
+    <!-- Gradiente radial sutil de marca no topo -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(0,102,178,0.12),transparent_70%)]"></div>
+    <!-- Efeito de malha de fundo de galáxia -->
+    <div class="absolute inset-0 bg-[radial-gradient(#334155_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-50"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         
         <!-- Esquerda: Texto Hero -->
         <div class="lg:col-span-6 space-y-6 text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-mono">
-            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-            Conexão Direta & Rede Privada Mesh
-          </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
-            Seu Proxmox.<br />
-            <span class="text-brand-500">Conectado.</span>
+          <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Seus containers de <br />
+            <span class="bg-gradient-to-r from-brand-400 via-brand-200 to-brand-400 bg-[length:200%_auto] text-transparent bg-clip-text animate-shimmer">
+              qualquer lugar
+            </span>
           </h1>
 
           <p class="text-lg text-slate-300 max-w-xl font-normal leading-relaxed">
-            Conecte sua infraestrutura local ao Proxmox Cloud. Acesse seus containers de qualquer lugar sem abrir portas no roteador e sem expor seu servidor.
+            Conecte sua infraestrutura local ao LXC Connect. Acesse seus containers de qualquer lugar de forma segura.
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -40,7 +40,7 @@
           </div>
 
           <!-- Badges de Destaque -->
-          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-dark-border/60 text-xs text-slate-400 font-mono">
+          <div class="pt-6 grid grid-cols-3 gap-6 border-t border-dark-border/40 text-xs text-slate-400 font-mono">
             <div>
               <span class="block font-bold text-white text-base">Sem NAT</span>
               Zero Port Forwarding
@@ -58,7 +58,7 @@
 
         <!-- Direita: Representação Visual da Infraestrutura com Imagens da pasta assets -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl bg-slate-950/90 border border-slate-800 p-6 shadow-2xl space-y-5 font-sans text-xs">
+          <div class="relative rounded-2xl bg-slate-950/90 border border-slate-800/80 p-6 shadow-2xl shadow-brand-500/5 space-y-5 font-sans text-xs ring-1 ring-brand-500/10 animate-float">
             
             <!-- Header do Card -->
             <div class="flex items-center justify-between border-b border-slate-800 pb-3 font-mono">
@@ -66,9 +66,6 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span class="text-xs text-slate-300">localhost</span>
               </div>
-              <span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 font-bold">
-                ACESSO DIRETO & SEGURO
-              </span>
             </div>
 
             <!-- PASSO 1: Fora de Casa (Rede Externa) -->

@@ -3,7 +3,7 @@
     :type="type"
     :disabled="disabled || loading"
     :class="[
-      'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/50 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg',
+      'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50 disabled:cursor-not-allowed rounded-xl',
       variantClasses,
       sizeClasses,
       fullWidth ? 'w-full' : ''
@@ -50,7 +50,7 @@ defineEmits(['click']);
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'bg-brand-500 hover:bg-brand-accent text-white shadow-lg shadow-brand-500/20 active:scale-[0.98]';
+      return 'bg-brand-500 hover:bg-brand-accent text-white shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/30 active:scale-[0.97] active:shadow-sm';
     case 'secondary':
       return 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700';
     case 'outline':
@@ -58,7 +58,7 @@ const variantClasses = computed(() => {
     case 'ghost':
       return 'bg-transparent hover:bg-slate-800/60 text-slate-300 hover:text-white';
     case 'danger':
-      return 'bg-red-600 hover:bg-red-500 text-white';
+      return 'bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/20 hover:shadow-lg hover:shadow-red-500/25 active:scale-[0.97]';
     default:
       return 'bg-brand-500 hover:bg-brand-accent text-white';
   }

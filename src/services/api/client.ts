@@ -49,6 +49,16 @@ apiClient.interceptors.response.use(
       }
 
 
+      if (status === 403) {
+        let msg = 'Você não tem permissão para realizar esta ação.';
+        if (typeof data?.detail === 'string') {
+          msg = data.detail;
+        } else if (Array.isArray(data?.detail) && data.detail[0]?.msg) {
+          msg = data.detail[0].msg;
+        }
+        return Promise.reject(new Error(msg));
+      }
+
       if (status === 400 || status === 422) {
         let msg = 'Dados inválidos fornecidos.';
         if (typeof data?.detail === 'string') {
@@ -60,7 +70,11 @@ apiClient.interceptors.response.use(
       }
 
       if (status === 404) {
-        return Promise.reject(new Error('Recurso não encontrado na API.'));
+        let msg = 'O recurso solicitado não foi encontrado na API.';
+        if (typeof data?.detail === 'string') {
+          msg = data.detail;
+        }
+        return Promise.reject(new Error(msg));
       }
 
       if (status >= 500) {

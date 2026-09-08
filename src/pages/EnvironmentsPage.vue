@@ -40,7 +40,7 @@
       <div class="space-y-1">
         <h3 class="text-xl font-bold text-white">Nenhum ambiente criado ainda</h3>
         <p class="text-xs text-slate-400 max-w-sm mx-auto font-sans">
-          Crie seu primeiro Environment para gerar um token de instalação e conectar o Agent do Proxmox Cloud.
+          Crie seu primeiro Environment para gerar um token de instalação e conectar o Agent do LXC Connect.
         </p>
       </div>
       <div class="pt-2">
@@ -58,8 +58,17 @@
         v-for="env in environments"
         :key="env.environment_id"
         :environment="env"
+        @delete="handleOpenDeleteModal"
       />
     </div>
+
+    <!-- Modal de Exclusão com Validação Manual por Digitação -->
+    <DeleteEnvironmentModal
+      v-if="environmentToDelete"
+      :environment="environmentToDelete"
+      @close="environmentToDelete = null"
+      @deleted="handleEnvironmentDeleted"
+    />
 
   </div>
 </template>
@@ -68,12 +77,15 @@
 import { ref, onMounted } from 'vue';
 import Button from '@/components/ui/Button.vue';
 import EnvironmentCard from '@/components/environment/EnvironmentCard.vue';
+import DeleteEnvironmentModal from '@/components/environment/DeleteEnvironmentModal.vue';
 import { environmentApi } from '@/services/api/environmentApi';
 import type { EnvironmentSummary } from '@/types/environment';
 
 const environments = ref<EnvironmentSummary[]>([]);
 const loading = ref(true);
 const errorMessage = ref('');
+
+const environmentToDelete = ref<EnvironmentSummary | null>(null);
 
 async function fetchEnvironments() {
   loading.value = true;
@@ -86,6 +98,14 @@ async function fetchEnvironments() {
   } finally {
     loading.value = false;
   }
+}
+
+function handleOpenDeleteModal(env: EnvironmentSummary) {
+  environmentToDelete.value = env;
+}
+
+function handleEnvironmentDeleted(deletedId: string) {
+  environments.value = environments.value.filter(e => e.environment_id !== deletedId);
 }
 
 onMounted(() => {
