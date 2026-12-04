@@ -11,26 +11,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências e gerar build
+        run: npm ci && npm run build
+
       - name: Preparar SSH
         uses: webfactory/ssh-agent@v0.9.0
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Deploy na VPS
+      - name: Enviar dist/ para a VPS
         run: |
-          ssh -o StrictHostKeyChecking=no \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
-
-            set -e
-
-            cd /var/www/cloud-control-app
-
-            echo "Atualizando código..."
-            git pull origin main
-
-            echo "Instalando dependencias && Construindo..."
-            npm ci && npm run build
-
-            echo "Deploy concluído com sucesso!"
-
-          EOF
+          tar -czf - -C dist . | ssh -o StrictHostKeyChecking=no \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "set -e; mkdir -p /var/www/cloud-control-app && find /var/www/cloud-control-app -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf - -C /var/www/cloud-control-app"
+          echo "Deploy concluído com sucesso!"
