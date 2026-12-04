@@ -35,39 +35,29 @@ jobs:
       - name: Deploy seguro (staging + validação + backup) na VPS
         run: |
           tar -czf - -C dist . | ssh -o StrictHostKeyChecking=no \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} 'bash -s' << 'EOF'
-          set -euo pipefail
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            'set -euo pipefail
+            TARGET="/var/www/cloud-control-app"
+            STAGE="/tmp/cloud-control-app-stage-$$"
+            BACKUP="/tmp/cloud-control-app-backup-$$"
+            trap "rm -rf \"$STAGE\" \"$BACKUP\"" EXIT
 
-          TARGET="/var/www/cloud-control-app"
-          STAGE="/tmp/cloud-control-app-stage-$$"
-          BACKUP="/tmp/cloud-control-app-backup-$$"
+            mkdir -p "$STAGE"
+            tar -xzf - -C "$STAGE"
 
-          cleanup() {
-            rm -rf "$STAGE" "$BACKUP"
-          }
-          trap cleanup EXIT
+            if [ ! -f "$STAGE/index.html" ]; then
+              echo "Erro: index.html não encontrado no build. Deploy abortado sem alterar produção."
+              exit 1
+            fi
 
-          # 1. Extrai primeiro em diretório temporário (produção continua intacta se falhar)
-          mkdir -p "$STAGE"
-          tar -xzf - -C "$STAGE"
+            mkdir -p "$BACKUP"
+            cp -a "$TARGET/." "$BACKUP/"
 
-          # 2. Valida integridade mínima do build antes de tocar em produção
-          if [ ! -f "$STAGE/index.html" ]; then
-            echo "Erro: index.html não encontrado no build. Deploy abortado sem alterar produção."
-            exit 1
-          fi
+            if ! (find "$TARGET" -mindepth 1 -maxdepth 1 -exec rm -rf {} + && cp -a "$STAGE/." "$TARGET/"); then
+              echo "Falha ao publicar nova versão. Restaurando backup..."
+              find "$TARGET" -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+              cp -a "$BACKUP/." "$TARGET/"
+              exit 1
+            fi
 
-          # 3. Backup da versão atual para rollback automático em caso de falha
-          mkdir -p "$BACKUP"
-          cp -a "$TARGET/." "$BACKUP/"
-
-          # 4. Troca controlada com rollback automático se algo falhar
-          if ! (find "$TARGET" -mindepth 1 -maxdepth 1 -exec rm -rf {} + && cp -a "$STAGE/." "$TARGET/"); then
-            echo "Falha ao publicar nova versão. Restaurando backup..."
-            find "$TARGET" -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
-            cp -a "$BACKUP/." "$TARGET/"
-            exit 1
-          fi
-
-          echo "Deploy concluído com sucesso em $TARGET!"
-          EOF
+            echo "Deploy concluído com sucesso em $TARGET!"'
