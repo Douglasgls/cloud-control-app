@@ -6,6 +6,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -28,9 +32,32 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-      - name: Enviar dist/ para a VPS
+      - name: Deploy seguro (staging + validação + backup) na VPS
         run: |
           tar -czf - -C dist . | ssh -o StrictHostKeyChecking=no \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
-            "set -e; mkdir -p /var/www/cloud-control-app && find /var/www/cloud-control-app -mindepth 1 -maxdepth 1 -exec rm -rf {} + && tar -xzf - -C /var/www/cloud-control-app"
-          echo "Deploy concluído com sucesso!"
+            'set -euo pipefail
+            TARGET="/var/www/cloud-control-app"
+            STAGE="/tmp/cloud-control-app-stage-$$"
+            BACKUP="/tmp/cloud-control-app-backup-$$"
+            trap "rm -rf \"$STAGE\" \"$BACKUP\"" EXIT
+
+            mkdir -p "$STAGE"
+            tar -xzf - -C "$STAGE"
+
+            if [ ! -f "$STAGE/index.html" ]; then
+              echo "Erro: index.html não encontrado no build. Deploy abortado sem alterar produção."
+              exit 1
+            fi
+
+            mkdir -p "$BACKUP"
+            cp -a "$TARGET/." "$BACKUP/"
+
+            if ! (find "$TARGET" -mindepth 1 -maxdepth 1 -exec rm -rf {} + && cp -a "$STAGE/." "$TARGET/"); then
+              echo "Falha ao publicar nova versão. Restaurando backup..."
+              find "$TARGET" -mindepth 1 -maxdepth 1 -exec rm -rf {} + || true
+              cp -a "$BACKUP/." "$TARGET/"
+              exit 1
+            fi
+
+            echo "Deploy concluído com sucesso em $TARGET!"'
