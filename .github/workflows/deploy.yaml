@@ -23,7 +23,7 @@ jobs:
 
             set -e
 
-            cd ~/app/cloud-control-app
+            cd /var/www/cloud-control-app
 
             echo "Atualizando código..."
             git pull origin main
