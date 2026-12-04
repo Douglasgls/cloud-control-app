@@ -1,34 +1,37 @@
 <template>
-  <section class="relative py-20 lg:py-28 overflow-hidden border-b border-dark-border/40">
-    <!-- Gradiente radial sutil de marca no topo -->
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(0,102,178,0.12),transparent_70%)]"></div>
-    <!-- Efeito de malha de fundo de galáxia -->
-    <div class="absolute inset-0 bg-[radial-gradient(#334155_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-50"></div>
+  <section class="relative bg-dark-bg border-b border-dark-border overflow-hidden">
+    <!-- Technical Grid Background -->
+    <div class="absolute inset-0 bg-tech-grid pointer-events-none"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        
-        <!-- Esquerda: Texto Hero -->
-        <div class="lg:col-span-6 space-y-6 text-left">
+    <!-- Main Hero Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-24 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
-          <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-            Seus containers de <br />
-            <span class="bg-gradient-to-r from-brand-400 via-brand-200 to-brand-400 bg-[length:200%_auto] text-transparent bg-clip-text animate-shimmer">
-              qualquer lugar
+        <!-- Left: Headline & Actions -->
+        <div class="lg:col-span-6 space-y-7 text-left">
+          <!-- Eyebrow Tag -->
+          <div class="inline-flex items-center gap-2.5 border border-dark-border bg-dark-surface px-3 py-1.5 rounded-[2px]">
+            <span class="w-1.5 h-1.5 bg-brand-500"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-neutral-400">
+              Acesso Remoto para Proxmox VE
             </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.03em] leading-[1.06] text-ice">
+            Seus containers<br />
+            de qualquer<br />
+            lugar<span class="inline-block w-2.5 h-2.5 bg-brand-500 ml-1 align-baseline"></span>
           </h1>
 
-          <p class="text-lg text-slate-300 max-w-xl font-normal leading-relaxed">
+          <p class="text-base text-neutral-400 max-w-md leading-relaxed font-normal">
             Conecte sua infraestrutura local ao LXC Connect. Acesse seus containers de qualquer lugar de forma segura.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-2">
+          <div class="flex flex-wrap items-center gap-3 pt-1">
             <router-link to="/register">
-              <Button variant="primary" size="lg" class="group">
+              <Button variant="primary" size="lg" class="gap-2">
                 Começar agora
-                <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
+                <ArrowRight class="w-4 h-4" />
               </Button>
             </router-link>
 
@@ -38,101 +41,153 @@
               </Button>
             </router-link>
           </div>
-
-          <!-- Badges de Destaque -->
-          <div class="pt-6 grid grid-cols-3 gap-6 border-t border-dark-border/40 text-xs text-slate-400 font-mono">
-            <div>
-              <span class="block font-bold text-white text-base">Sem NAT</span>
-              Zero Port Forwarding
-            </div>
-            <div>
-              <span class="block font-bold text-white text-base">Túnel Privado</span>
-              Criptografia P2P
-            </div>
-            <div>
-              <span class="block font-bold text-white text-base">Setup Rápido</span>
-              Token de instalação único
-            </div>
-          </div>
         </div>
 
-        <!-- Direita: Representação Visual da Infraestrutura com Imagens da pasta assets -->
+        <!-- Right: Technical Topology Diagram -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl bg-slate-950/90 border border-slate-800/80 p-6 shadow-2xl shadow-brand-500/5 space-y-5 font-sans text-xs ring-1 ring-brand-500/10 animate-float">
-            
-            <!-- Header do Card -->
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3 font-mono">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs text-slate-300">localhost</span>
-              </div>
+          <div class="bg-dark-surface border border-dark-border rounded-[2px]">
+            <!-- Topology Header -->
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-dark-border font-mono text-[10px] tracking-[0.14em] uppercase">
+              <span class="text-neutral-500">Topologia · Proxmox-Casa</span>
+              <span class="inline-flex items-center gap-2 text-brand-500">
+                <span class="w-1.5 h-1.5 bg-brand-500"></span>
+                P2P Ativo
+              </span>
             </div>
 
-            <!-- PASSO 1: Fora de Casa (Rede Externa) -->
-            <div class="bg-slate-900/90 border border-slate-700/60 rounded-xl p-3.5 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-slate-400 text-[10px] font-mono uppercase tracking-wider">1. Origem (Rede Externa)</span>
-                <span class="text-sky-400 text-[10px] bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">4G / Wi-Fi da Rua</span>
-              </div>
-              <div class="flex items-center justify-between text-white font-bold text-sm">
-                <span class="flex items-center gap-2.5">
-                  <img :src="computadorImg" alt="Computador" class="w-7 h-7 object-contain" />
-                  Seu Notebook ou Cliente
-                </span>
-                <span class="font-mono text-xs text-brand-400 font-normal">localhost:8080</span>
-              </div>
-            </div>
-
-            <!-- PASSO 2: Ponte de Conexão Segura -->
-            <div class="relative flex flex-col items-center py-1">
-              <div class="h-6 w-0.5 bg-gradient-to-b from-sky-500 via-emerald-500 to-emerald-500"></div>
-              <div class="my-1 bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-2 shadow-lg shadow-emerald-500/10">
-                <img :src="securityShieldImg" alt="Shield" class="w-4 h-4 object-contain" />
-                Túnel Criptografado Mesh (Zero Port Forwarding)
-              </div>
-              <div class="h-6 w-0.5 bg-emerald-500"></div>
-            </div>
-
-            <!-- PASSO 3: Sua Rede Local (Proxmox VE) -->
-            <div class="bg-dark-card border border-emerald-500/30 rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between text-slate-300 border-b border-slate-800 pb-2">
-                <div>
-                  <span class="text-slate-400 text-[10px] font-mono uppercase tracking-wider block">2. Destino (Rede Local)</span>
-                  <span class="font-bold text-white text-xs">Servidor Proxmox VE Casa</span>
+            <!-- Topology Canvas -->
+            <div class="p-6 space-y-6">
+              <!-- Control Plane Node (Top Center) -->
+              <div class="flex flex-col items-center">
+                <div class="w-48 bg-dark-card border border-dark-border rounded-[2px] px-4 py-3 text-center">
+                  <Cloud class="w-4 h-4 text-neutral-400 mx-auto mb-1.5" />
+                  <div class="text-xs font-semibold text-ice">LXC Connect Cloud</div>
+                  <div class="font-mono text-[10px] text-neutral-500 mt-0.5">valida token</div>
                 </div>
-                <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">NAT / Sem IP Público</span>
-              </div>
 
-              <!-- Containers LXC Destino -->
-              <div class="grid grid-cols-3 gap-2 text-[11px]">
-                <div class="bg-slate-900 border border-emerald-500/40 rounded-lg p-2 text-center flex flex-col items-center space-y-1">
-                  <span class="block font-bold text-white">LXC 100</span>
-                  <div class="flex items-center gap-1 text-emerald-400">
-                    <span class="text-[10px]">Web App</span>
+                <!-- Control Plane Dashed Connectors -->
+                <div class="w-full max-w-md grid grid-cols-2 px-10">
+                  <div class="border-l border-t border-dashed border-dark-strong h-8 relative">
+                    <span class="absolute left-2 top-3 font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-500">
+                      Token
+                    </span>
                   </div>
-                  <span class="text-[10px] text-slate-300 font-normal">localhost:8080</span>
+                  <div class="border-r border-t border-dashed border-dark-strong h-8 relative">
+                    <span class="absolute right-2 top-3 font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-500">
+                      Saída
+                    </span>
+                  </div>
                 </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-center opacity-70 flex flex-col items-center justify-center">
-                  <span class="block font-bold text-white">LXC 101</span>
-                  <span class="text-[10px] text-slate-400">PostgreSQL</span>
+              </div>
+
+              <!-- Data Plane Row: Client <-> P2P Direct <-> Proxmox VE -->
+              <div class="grid grid-cols-1 sm:grid-cols-11 items-center gap-3">
+                <!-- Client Node -->
+                <div class="sm:col-span-4 bg-dark-card border border-dark-border rounded-[2px] px-4 py-3.5 text-center">
+                  <Laptop class="w-4 h-4 text-neutral-400 mx-auto mb-1.5" />
+                  <div class="text-xs font-semibold text-ice">Client</div>
+                  <div class="font-mono text-[10px] text-neutral-500 mt-0.5">4G / Wi-Fi</div>
                 </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-center opacity-70 flex flex-col items-center justify-center">
-                  <span class="block font-bold text-white">LXC 102</span>
-                  <span class="text-[10px] text-slate-400">Docker</span>
+
+                <!-- Direct P2P Link -->
+                <div class="sm:col-span-3 flex items-center justify-center relative py-2 sm:py-0">
+                  <div class="hidden sm:block absolute inset-x-0 h-[2px] bg-brand-500"></div>
+                  <span class="relative z-10 bg-brand-500 text-dark-bg font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[2px] whitespace-nowrap">
+                    P2P Direto
+                  </span>
+                </div>
+
+                <!-- Proxmox VE Node -->
+                <div class="sm:col-span-4 bg-dark-card border border-brand-500/70 rounded-[2px] px-4 py-3.5 text-center">
+                  <Cpu class="w-4 h-4 text-brand-500 mx-auto mb-1.5" />
+                  <div class="text-xs font-semibold text-ice">Proxmox VE</div>
+                  <div class="font-mono text-[10px] text-neutral-500 mt-0.5">sem IP público</div>
+                </div>
+              </div>
+
+              <!-- LXC Containers Strip -->
+              <div class="grid grid-cols-3 border-t border-dark-border pt-4 gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-500">
+                    <span class="w-1.5 h-1.5 bg-brand-500"></span>
+                    LXC 100
+                  </div>
+                  <div class="text-xs font-semibold text-ice">Web App</div>
+                </div>
+                <div class="space-y-1 border-l border-dark-border pl-3">
+                  <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-500">
+                    <span class="w-1.5 h-1.5 bg-neutral-600"></span>
+                    LXC 101
+                  </div>
+                  <div class="text-xs font-semibold text-ice">PostgreSQL</div>
+                </div>
+                <div class="space-y-1 border-l border-dark-border pl-3">
+                  <div class="flex items-center gap-1.5 font-mono text-[10px] text-neutral-500">
+                    <span class="w-1.5 h-1.5 bg-neutral-600"></span>
+                    LXC 102
+                  </div>
+                  <div class="text-xs font-semibold text-ice">Docker</div>
                 </div>
               </div>
             </div>
 
+            <!-- Topology Legend Footer -->
+            <div class="px-5 py-3 border-t border-dark-border flex items-center gap-6 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-4 h-[2px] bg-brand-500"></span>
+                Dados
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-4 border-t border-dashed border-neutral-500"></span>
+                Controle
+              </span>
+            </div>
           </div>
         </div>
 
+      </div>
+    </div>
+
+    <!-- Bottom 3-Column Feature Strip -->
+    <div class="border-t border-dark-border bg-dark-bg relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-dark-border">
+          <div class="py-6 md:pr-8 flex items-center gap-4">
+            <div class="w-9 h-9 border border-dark-border bg-dark-surface rounded-[2px] flex items-center justify-center text-brand-500 flex-shrink-0">
+              <Network class="w-4 h-4" />
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-ice">Sem NAT</div>
+              <div class="font-mono text-xs text-neutral-500">Zero Port Forwarding</div>
+            </div>
+          </div>
+
+          <div class="py-6 md:px-8 flex items-center gap-4">
+            <div class="w-9 h-9 border border-dark-border bg-dark-surface rounded-[2px] flex items-center justify-center text-brand-500 flex-shrink-0">
+              <Lock class="w-4 h-4" />
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-ice">Túnel Privado</div>
+              <div class="font-mono text-xs text-neutral-500">Criptografia P2P</div>
+            </div>
+          </div>
+
+          <div class="py-6 md:pl-8 flex items-center gap-4">
+            <div class="w-9 h-9 border border-dark-border bg-dark-surface rounded-[2px] flex items-center justify-center text-brand-500 flex-shrink-0">
+              <Timer class="w-4 h-4" />
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-ice">Setup Rápido</div>
+              <div class="font-mono text-xs text-neutral-500">Token de instalação único</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { ArrowRight, Cloud, Laptop, Cpu, Network, Lock, Timer } from 'lucide-vue-next';
 import Button from '@/components/ui/Button.vue';
-import computadorImg from '@/assets/images/computador.png';
-import securityShieldImg from '@/assets/images/security-shield-cloud.png';
 </script>

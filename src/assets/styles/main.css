@@ -4,21 +4,29 @@
 
 @layer base {
   :root {
-    --brand-primary: #0066B2;
-    --brand-accent: #0077D9;
-    --dark-bg: #0B1120;
-    --dark-card: #111827;
-    --dark-border: #1F2A3D;
-    --tech-gray: #D1D1D1;
+    --brand-primary: #F47732;
+    --brand-accent: #F78A4A;
+    --dark-bg: #151515;
+    --dark-card: #1A1A1A;
+    --dark-border: #272727;
+    --ice-white: #FFFFFF;
   }
 
   body {
     background-color: var(--dark-bg);
-    color: #F1F5F9;
+    color: var(--ice-white);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+}
+
+/* Subtle technical hairline grid for Hero */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* Custom Scrollbar */
@@ -28,16 +36,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1120;
+  background: #151515;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1F2A3D;
-  border-radius: 4px;
+  background: #2C2C2C;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0066B2;
+  background: #F47732;
 }
 
 /* Accessibility - Reduced Motion */

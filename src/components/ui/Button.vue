@@ -3,7 +3,7 @@
     :type="type"
     :disabled="disabled || loading"
     :class="[
-      'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50 disabled:cursor-not-allowed rounded-xl',
+      'inline-flex items-center justify-center font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-40 disabled:cursor-not-allowed rounded-[2px]',
       variantClasses,
       sizeClasses,
       fullWidth ? 'w-full' : ''
@@ -50,26 +50,26 @@ defineEmits(['click']);
 const variantClasses = computed(() => {
   switch (props.variant) {
     case 'primary':
-      return 'bg-brand-500 hover:bg-brand-accent text-white shadow-md shadow-brand-500/25 hover:shadow-lg hover:shadow-brand-500/30 active:scale-[0.97] active:shadow-sm';
+      return 'bg-brand-500 hover:bg-brand-400 text-[#151515] font-semibold';
     case 'secondary':
-      return 'bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700';
+      return 'bg-dark-card hover:bg-dark-hover text-ice border border-dark-strong hover:border-neutral-500';
     case 'outline':
-      return 'border border-brand-500/60 text-brand-400 hover:bg-brand-500/10 hover:border-brand-500';
+      return 'bg-transparent border border-dark-strong text-ice hover:border-brand-500 hover:text-brand-400';
     case 'ghost':
-      return 'bg-transparent hover:bg-slate-800/60 text-slate-300 hover:text-white';
+      return 'bg-transparent hover:bg-dark-hover text-neutral-300 hover:text-ice';
     case 'danger':
-      return 'bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/20 hover:shadow-lg hover:shadow-red-500/25 active:scale-[0.97]';
+      return 'bg-red-600 hover:bg-red-500 text-white font-semibold';
     default:
-      return 'bg-brand-500 hover:bg-brand-accent text-white';
+      return 'bg-brand-500 hover:bg-brand-400 text-[#151515] font-semibold';
   }
 });
 
 const sizeClasses = computed(() => {
   switch (props.size) {
-    case 'sm': return 'px-3 py-1.5 text-xs tracking-wide';
-    case 'md': return 'px-4 py-2 text-sm';
-    case 'lg': return 'px-6 py-3 text-base font-semibold';
-    default: return 'px-4 py-2 text-sm';
+    case 'sm': return 'px-3.5 py-2 text-xs tracking-wide';
+    case 'md': return 'px-4 py-2.5 text-sm';
+    case 'lg': return 'px-6 py-3 text-sm font-semibold';
+    default: return 'px-4 py-2.5 text-sm';
   }
 });
 </script>

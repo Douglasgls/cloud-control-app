@@ -1,7 +1,7 @@
 <template>
-  <span class="font-bold tracking-tight text-white flex items-center gap-1.5 font-sans">
-    <span>{{ firstWord }}</span>
-    <span class="text-brand-500 font-semibold">{{ secondWord }}</span>
+  <span class="font-bold tracking-tight flex items-center gap-1 font-sans">
+    <span class="text-brand-500">{{ firstWord }}</span>
+    <span class="text-ice-soft font-semibold">{{ secondWord }}</span>
   </span>
 </template>
 

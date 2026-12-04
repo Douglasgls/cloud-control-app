@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0066B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M17.5 19.5 20 17l-2.5-2.5" />
-  <path d="m6.5 4.5-2.5 2.5 2.5 2.5" />
-  <path d="M20 17H11a4 4 0 0 1-4-4V7" />
-  <path d="M4 7h9a4 4 0 0 1 4 4v6" />
-  <circle cx="12" cy="12" r="3" fill="#0066B2" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 5 46 54" width="184" height="216" role="img" aria-label="LXC Connect"><title>LXC Connect</title><path d="M55 5H27A18 18 0 0 0 9 23V41A18 18 0 0 0 27 59H55V47H27A6 6 0 0 1 21 41V23A6 6 0 0 1 27 17H55Z" fill="#F47732"/><path d="M37 26H49V38H37Z" fill="#F47732"/></svg>

@@ -3,7 +3,7 @@ export const BRANDING = {
   shortName: 'LXC Connect',
   tagline: 'Conecte sua infraestrutura local através do LXC Connect com uma malha segura',
   description: 'O portal oficial de onboarding e controle de ambientes LXC Connect. Conexão privada entre sua infraestrutura e seus dispositivos.',
-  primaryColor: '#0066B2',
+  primaryColor: '#F47732',
   links: {
     github: 'https://github.com/Douglasgls',
     githubRepo: 'https://github.com/Douglasgls/cloud-cliente',
