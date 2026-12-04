@@ -1,15 +1,15 @@
 <template>
-  <div 
+  <div
     :class="[
-      'rounded-2xl bg-dark-card border border-dark-border p-6 transition-all duration-300 shadow-lg shadow-slate-950/50',
-      hoverable ? 'hover:border-brand-500/40 hover:bg-dark-hover hover:shadow-xl hover:shadow-slate-900/60' : ''
+      'rounded-[2px] bg-dark-card border border-dark-border p-6 transition-colors duration-150',
+      hoverable ? 'hover:border-dark-strong hover:bg-dark-hover' : ''
     ]"
   >
-    <div v-if="$slots.header" class="mb-4 border-b border-dark-border/60 pb-3">
+    <div v-if="$slots.header" class="mb-4 border-b border-dark-border pb-3">
       <slot name="header" />
     </div>
     <slot />
-    <div v-if="$slots.footer" class="mt-4 pt-3 border-t border-dark-border/60">
+    <div v-if="$slots.footer" class="mt-4 pt-3 border-t border-dark-border">
       <slot name="footer" />
     </div>
   </div>

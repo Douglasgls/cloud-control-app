@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-dark-bg text-slate-100 font-sans selection:bg-brand-500 selection:text-white">
+  <div class="min-h-screen flex flex-col bg-dark-bg text-ice font-sans selection:bg-brand-500 selection:text-dark-bg">
     <Navbar />
     <main class="flex-grow">
       <router-view />

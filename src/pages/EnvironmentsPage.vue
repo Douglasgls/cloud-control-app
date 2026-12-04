@@ -1,45 +1,44 @@
 <template>
   <div class="space-y-8">
-    
+
     <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-dark-border/60 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-dark-border pb-6">
       <div>
-        <h1 class="text-3xl font-extrabold text-white tracking-tight">Meus Ambientes</h1>
-        <p class="text-sm text-slate-400 font-sans mt-1">
+        <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-brand-500 block mb-1">
+          Infraestrutura
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-ice tracking-tight">Meus Ambientes</h1>
+        <p class="text-xs sm:text-sm text-neutral-400 font-sans mt-1">
           Gerencie e crie novos Environments para conectar suas infraestruturas Proxmox VE.
         </p>
       </div>
 
       <router-link to="/environments/new">
-        <Button variant="primary" size="md">
-          <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-          </svg>
+        <Button variant="primary" size="md" class="gap-2">
+          <Plus class="w-4 h-4" />
           Criar Novo Ambiente
         </Button>
       </router-link>
     </div>
 
     <!-- Error Alert -->
-    <div v-if="errorMessage" class="bg-red-500/10 border border-red-500/30 rounded-xl p-4 text-xs text-red-400 font-sans">
+    <div v-if="errorMessage" class="bg-[#1B1010] border border-red-900/80 rounded-[2px] p-4 text-xs text-red-400 font-sans">
       {{ errorMessage }}
     </div>
 
     <!-- Loading state -->
-    <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div v-for="i in 3" :key="i" class="h-44 bg-slate-900/60 rounded-xl border border-slate-800 animate-pulse"></div>
+    <div v-if="loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div v-for="i in 3" :key="i" class="h-44 bg-dark-card rounded-[2px] border border-dark-border animate-pulse"></div>
     </div>
 
     <!-- Empty State -->
-    <div v-else-if="environments.length === 0" class="text-center py-16 bg-slate-950 border border-slate-800/80 rounded-2xl space-y-4">
-      <div class="w-16 h-16 rounded-full bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400 mx-auto">
-        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
+    <div v-else-if="environments.length === 0" class="text-center py-16 bg-dark-surface border border-dark-border rounded-[2px] space-y-4">
+      <div class="w-12 h-12 rounded-[2px] bg-dark-card border border-dark-border flex items-center justify-center text-brand-500 mx-auto">
+        <Server class="w-5 h-5" />
       </div>
       <div class="space-y-1">
-        <h3 class="text-xl font-bold text-white">Nenhum ambiente criado ainda</h3>
-        <p class="text-xs text-slate-400 max-w-sm mx-auto font-sans">
+        <h3 class="text-lg font-bold text-ice">Nenhum ambiente criado ainda</h3>
+        <p class="text-xs text-neutral-400 max-w-sm mx-auto font-sans">
           Crie seu primeiro Environment para gerar um token de instalação e conectar o Agent do LXC Connect.
         </p>
       </div>
@@ -53,7 +52,7 @@
     </div>
 
     <!-- Environments Grid -->
-    <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       <EnvironmentCard
         v-for="env in environments"
         :key="env.environment_id"
@@ -62,7 +61,7 @@
       />
     </div>
 
-    <!-- Modal de Exclusão com Validação Manual por Digitação -->
+    <!-- Modal de Exclusão -->
     <DeleteEnvironmentModal
       v-if="environmentToDelete"
       :environment="environmentToDelete"
@@ -75,6 +74,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
+import { Plus, Server } from 'lucide-vue-next';
 import Button from '@/components/ui/Button.vue';
 import EnvironmentCard from '@/components/environment/EnvironmentCard.vue';
 import DeleteEnvironmentModal from '@/components/environment/DeleteEnvironmentModal.vue';

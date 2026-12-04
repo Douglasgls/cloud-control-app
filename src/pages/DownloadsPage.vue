@@ -1,80 +1,77 @@
 <template>
-  <div class="py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-    
-    <!-- Title & Description -->
-    <div class="text-center space-y-4">
-      <h1 class="text-4xl font-extrabold text-white tracking-tight">
-        Download do <b>Cliente</b> e <b>Agent</b> 
-      </h1>
-      <p class="text-slate-400 text-base max-w-xl mx-auto">
-        Instale o <b>Cliente</b> no computador que deseja se conectar a sua infraestrutura privada 
-      </p>
+  <div class="py-16 lg:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-      <p class="text-slate-400 text-base max-w-xl mx-auto">
-        Instale o <b>Agent</b> no servidor Proxmox VE para permitir acesso remoto ao seus containers  
-      </p>
+    <!-- Header -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start border-b border-dark-border pb-10">
+      <div class="lg:col-span-3 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-500 pt-2">
+        Downloads · {{ releaseInfo.tag_name }}
+      </div>
+      <div class="lg:col-span-9 space-y-3">
+        <h1 class="text-3xl sm:text-4xl font-bold text-ice tracking-tight">
+          Download do Cliente e Agent<span class="inline-block w-2 h-2 bg-brand-500 ml-1 align-baseline"></span>
+        </h1>
+        <p class="text-sm text-neutral-400 max-w-2xl leading-relaxed">
+          Instale o <strong class="text-ice font-semibold">Cliente</strong> no computador que deseja se conectar à sua infraestrutura privada e o <strong class="text-ice font-semibold">Agent</strong> no servidor Proxmox VE para habilitar o acesso remoto aos containers.
+        </p>
+      </div>
     </div>
 
     <!-- 3 Options Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
+    <div class="grid grid-cols-1 md:grid-cols-3 border border-dark-border bg-dark-surface rounded-[2px] divide-y md:divide-y-0 md:divide-x divide-dark-border">
+
       <!-- Option 1: Linux -->
-      <Card hoverable class="flex flex-col justify-between space-y-6">
+      <div class="p-7 flex flex-col justify-between space-y-8">
         <div class="space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+          <div class="w-10 h-10 bg-dark-card border border-dark-border rounded-[2px] flex items-center justify-center text-brand-500">
+            <Terminal class="w-4 h-4" />
           </div>
           <div class="space-y-1">
-            <h3 class="text-xl font-bold text-white">Linux</h3>
+            <h3 class="text-lg font-bold text-ice">Linux</h3>
+            <span class="font-mono text-[11px] text-neutral-500 block">Binário · systemd</span>
           </div>
-          <p class="text-[13px] text-slate-400 leading-relaxed font-sans">
-            Binário compilado pronto para execução. Suporte nativo e configuração simplificada via serviço <b>systemd</b>.
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Binário compilado pronto para execução. Suporte nativo e configuração simplificada via serviço <strong class="text-ice font-medium">systemd</strong>.
           </p>
         </div>
 
-        <Button variant="primary" full-width size="md" @click="handleDownload(releaseInfo.linux_url)">
-          Download
+        <Button variant="primary" full-width size="md" class="gap-2" @click="handleDownload(releaseInfo.linux_url)">
+          <Download class="w-4 h-4" />
+          Download Linux
         </Button>
-      </Card>
+      </div>
 
       <!-- Option 2: Windows -->
-      <Card hoverable class="flex flex-col justify-between space-y-6">
+      <div class="p-7 flex flex-col justify-between space-y-8">
         <div class="space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
+          <div class="w-10 h-10 bg-dark-card border border-dark-border rounded-[2px] flex items-center justify-center text-brand-500">
+            <Monitor class="w-4 h-4" />
           </div>
           <div class="space-y-1">
-            <h3 class="text-xl font-bold text-white">Windows</h3>
+            <h3 class="text-lg font-bold text-ice">Windows</h3>
+            <span class="font-mono text-[11px] text-neutral-500 block">Executável · x64</span>
           </div>
-          <p class="text-[13px] text-slate-400 leading-relaxed font-sans">
-            Executável do cliente para ambientes Windows. Execute como <b>Administrador</b> para gerenciar os serviços.
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Executável do cliente para ambientes Windows. Execute como <strong class="text-ice font-medium">Administrador</strong> para gerenciar os serviços.
           </p>
         </div>
 
-        <Button variant="primary" full-width size="md" @click="handleDownload(releaseInfo.windows_url)">
-          Download
+        <Button variant="primary" full-width size="md" class="gap-2" @click="handleDownload(releaseInfo.windows_url)">
+          <Download class="w-4 h-4" />
+          Download Windows
         </Button>
-      </Card>
+      </div>
 
-      <!-- Option 3: GitHub / Código Fonte -->
-      <Card hoverable class="flex flex-col justify-between space-y-6">
+      <!-- Option 3: Código Fonte -->
+      <div class="p-7 flex flex-col justify-between space-y-8">
         <div class="space-y-4">
-          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-400">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
+          <div class="w-10 h-10 bg-dark-card border border-dark-border rounded-[2px] flex items-center justify-center text-brand-500">
+            <Code2 class="w-4 h-4" />
           </div>
           <div class="space-y-1">
-            <h3 class="text-xl font-bold text-white">Código Fonte</h3>
-            <span class="text-xs font-mono text-slate-400 block">
-              GitHub Open Source
-            </span>
+            <h3 class="text-lg font-bold text-ice">Código Fonte</h3>
+            <span class="font-mono text-[11px] text-neutral-500 block">GitHub Open Source</span>
           </div>
-          <p class="text-[13px] text-slate-400 leading-relaxed font-sans">
+          <p class="text-xs text-neutral-400 leading-relaxed">
             Acesse os repositórios dos agentes no GitHub para instalar manualmente ou acompanhar atualizações.
           </p>
         </div>
@@ -83,21 +80,17 @@
           <a :href="releaseInfo.api_repo_url" target="_blank" rel="noopener" class="block">
             <Button variant="outline" full-width size="sm" class="justify-between text-xs font-mono">
               <span>proxmox-manager-api</span>
-              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <ExternalLink class="w-3.5 h-3.5 text-neutral-500" />
             </Button>
           </a>
           <a :href="releaseInfo.app_repo_url" target="_blank" rel="noopener" class="block">
             <Button variant="outline" full-width size="sm" class="justify-between text-xs font-mono">
               <span>proxmox-manager-app</span>
-              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
+              <ExternalLink class="w-3.5 h-3.5 text-neutral-500" />
             </Button>
           </a>
         </div>
-      </Card>
+      </div>
 
     </div>
 
@@ -106,7 +99,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import Card from '@/components/ui/Card.vue';
+import { Terminal, Monitor, Code2, Download, ExternalLink } from 'lucide-vue-next';
 import Button from '@/components/ui/Button.vue';
 import { githubApi, type ReleaseDownloadInfo } from '@/services/api/githubApi';
 import { BRANDING } from '@/config/branding';

@@ -3,15 +3,51 @@ import { ref, computed } from 'vue';
 import type { User, LoginPayload, RegisterPayload } from '@/types/auth';
 import { authApi } from '@/services/api/authApi';
 
-export const useAuthStore = defineStore('auth', () => {
-  const token = ref<string | null>(localStorage.getItem('auth_token'));
-  const user = ref<User | null>(
-    localStorage.getItem('user_info')
-      ? JSON.parse(localStorage.getItem('user_info')!)
-      : null
-  );
+function readStoredUser(): User | null {
+  try {
+    const raw = localStorage.getItem('user_info');
+    return raw ? (JSON.parse(raw) as User) : null;
+  } catch {
+    localStorage.removeItem('user_info');
+    return null;
+  }
+}
 
-  const isAuthenticated = computed(() => !!token.value);
+function isJwtExpired(jwt: string): boolean {
+  try {
+    const parts = jwt.split('.');
+    if (parts.length !== 3) return false;
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (typeof payload.exp !== 'number') return false;
+    return Date.now() >= payload.exp * 1000;
+  } catch {
+    return false;
+  }
+}
+
+function readValidToken(): string | null {
+  const stored = localStorage.getItem('auth_token');
+  if (!stored) return null;
+  if (isJwtExpired(stored)) {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user_info');
+    return null;
+  }
+  return stored;
+}
+
+export const useAuthStore = defineStore('auth', () => {
+  const token = ref<string | null>(readValidToken());
+  const user = ref<User | null>(token.value ? readStoredUser() : null);
+
+  const isAuthenticated = computed(() => {
+    if (!token.value) return false;
+    if (isJwtExpired(token.value)) {
+      logout();
+      return false;
+    }
+    return true;
+  });
 
   async function login(payload: LoginPayload) {
     const response = await authApi.login(payload);
